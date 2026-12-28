@@ -50,3 +50,9 @@
    - Primary Sources: Anthropic Engineering (Building Effective Agents, Dec 2024), Fred Brooks (The Mythical Man-Month / Brooks's Law, 1975).
    - Core Thesis: Unconstrained multi-agent meshes trigger quadratic n(n-1)/2 handoff overhead (12 agents = 66 channels vs 11 hub-and-spoke, 528k replay tokens at 8k/handoff); ship deterministic workflows first and pay the coordination tax only for embarrassingly parallel read-only work, adversarial review, or heterogeneous model routing.
 
+8. **The Eval Mirage: Why Public Benchmarks Decay Under Goodhart's Law (and How Founders Build Private Golden Sets)**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-eval-mirage.html
+   - Sorcora Press Canonical: https://press.sorcora.com/articles/the-eval-mirage
+   - Primary Sources: Charles Goodhart (1975) / Marilyn Strathern (1997) / Jon Danielsson (Goodhart's Law), Hamel Husain (Your AI Product Needs Evals, Mar 2024, Rechat Lucy case study).
+   - Core Thesis: Public AI benchmarks decay via contamination, saturation, and distribution mismatch once targeted; use public leaderboards only as top-of-funnel filters and own a 3-tier private evaluation pyramid (Level 1 deterministic unit assertions -> Level 2 trace/LLM-judge -> Level 3 A/B testing).
+
