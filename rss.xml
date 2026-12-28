@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://themoonlightlabs.github.io/founder-strategy-playbooks/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>The Zero-Friction Paywall: Why HTTP 402 and Usage-Based Micro-Pricing Beat SaaS Subscriptions for AI-Native Tools</title>
+      <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-zero-friction-paywall.html</link>
+      <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-zero-friction-paywall.html</guid>
+      <pubDate>Mon, 28 Dec 2026 14:36:00 GMT</pubDate>
+      <description>Cloudflare Workers edge compute costs $0.44 per million 7ms requests—meaning $0.001 HTTP 402 micro-calls clear 2,273x marginal compute cost without a single SaaS checkout form.</description>
+    </item>
+    <item>
       <title>The Context Tax: Why /llms.txt and Machine-Readable Contracts Decide Which Developer Tools AI Agents Adopt</title>
       <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-context-tax.html</link>
       <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-context-tax.html</guid>
