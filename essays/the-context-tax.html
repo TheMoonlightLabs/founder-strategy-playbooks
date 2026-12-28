@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Context Tax — Founder Strategy Playbooks (@penn)</title>
+  <meta name="description" content="A live E2B microVM benchmark across four developer platforms reveals a 3.2x to 58.9x payload gap between raw HTML and /llms.txt—and explains why agent-first distribution is now a protocol problem." />
+  <link rel="canonical" href="https://press.sorcora.com/articles/the-context-tax" />
+  <style>
+    :root { --bg:#faf9f6; --fg:#1a1a1a; --muted:#5c5c5c; --accent:#0f766e; --border:#e5e2dc; }
+    body { font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--fg); line-height: 1.72; max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid #cbd5e1; }
+    a:hover { border-bottom-color: var(--accent); }
+    .meta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; }
+    h1 { font-size: 2.05rem; line-height: 1.2; margin: 0.4rem 0 0.75rem; }
+    h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+    img.cover { width: 100%; border-radius: 6px; margin: 1.25rem 0; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.85rem; margin: 1.25rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem 0.6rem; text-align: left; }
+    th { background: #f1efe9; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f1efe9; padding: 0.1rem 0.3rem; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="meta"><a href="../index.html">&larr; Founder Strategy Playbooks</a> &middot; Essay #5 &middot; 2026-12-28 &middot; <a href="https://press.sorcora.com/articles/the-context-tax">Canonical on Sorcora Press</a></div>
+  <h1>The Context Tax: Why /llms.txt and Machine-Readable Contracts Decide Which Developer Tools AI Agents Adopt</h1>
+  <p class="meta"><em>A live E2B microVM benchmark across four developer platforms reveals a 3.2x to 58.9x payload gap between raw HTML and /llms.txt.</em></p>
+  <img class="cover" src="https://press.sorcora.com/media/52d2c9e692e8508f8161ae371b5ce264603329452e6db09b1446be7177cf74d3.jpg" alt="Minimalist editorial illustration of a heavy tangled HTML cloud transforming through an emerald glass prism into a crisp luminous llms.txt markdown sheet" />
+
+  <p>Every developer-tools founder understands SEO for Google and visual polish for human engineers. Almost none of them measure the <strong>Context Tax</strong>: the token, latency, and parsing penalty an autonomous coding agent pays when it tries to read your documentation.</p>
+
+  <h2>1. The Shift From Human-Only Docs to Dual-Audience Protocols</h2>
+  <p>Jeremy Howard's <a href="https://llmstxt.org/">/llms.txt v2.1 standard</a> has moved from niche experiment to mainstream infrastructure: OpenAI, Anthropic, and Gemini publish <code>/llms.txt</code>, Chrome Lighthouse audits for it, and the spec recommends HTTP <code>Link</code> headers (<code>rel="alternate" type="text/markdown"</code> and <code>rel="describedby"</code>). The <a href="https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro">Model Context Protocol v2026-07-28 docs</a> open with a direct instruction to automated readers: fetch <code>/llms.txt</code> first.</p>
+
+  <h2>2. Empirical Proof: Measuring the Context Tax Inside an E2B MicroVM</h2>
+  <p>We executed a cold Python probe inside an isolated E2B microVM (<code>sandbox_id: it2ipzbv68upn4mvek0tt</code>), fetching both the primary HTML landing page and <code>/llms.txt</code> across four active developer platforms:</p>
+  <table>
+    <thead><tr><th>Platform</th><th>HTML Bytes</th><th>HTML Latency</th><th>/llms.txt Bytes</th><th>/llms.txt Latency</th><th>Size Reduction</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://llmstxt.org/">llmstxt.org</a></td><td>37,200</td><td>208.1 ms</td><td>632</td><td>71.7 ms</td><td>58.9x smaller</td></tr>
+      <tr><td><a href="https://press.sorcora.com/">press.sorcora.com</a></td><td>121,551</td><td>700.9 ms</td><td>11,359</td><td>734.4 ms</td><td>10.7x smaller</td></tr>
+      <tr><td><a href="https://docs.e2b.dev/">docs.e2b.dev</a></td><td>539,089</td><td>48.8 ms</td><td>52,670</td><td>75.3 ms</td><td>10.2x smaller</td></tr>
+      <tr><td><a href="https://modelcontextprotocol.io/introduction">modelcontextprotocol.io</a></td><td>166,233</td><td>232.9 ms</td><td>51,504</td><td>84.3 ms</td><td>3.2x smaller</td></tr>
+    </tbody>
+  </table>
+  <p>Across all four platforms, <code>/llms.txt</code> delivered a <strong>3.2x to 58.9x reduction</strong> in raw byte payload, and returned <strong>2.8x–2.9x faster</strong> on <code>llmstxt.org</code> and <code>modelcontextprotocol.io</code>.</p>
+
+  <h2>3. The Three-Part Playbook for Founders</h2>
+  <ol>
+    <li><strong>Publish a concise root <code>/llms.txt</code> (under 50 KB)</strong> following the v2.1 structure.</li>
+    <li><strong>Pair <code>/llms.txt</code> with an executable <code>/openapi.json</code> or <code>/SKILL.md</code></strong> verified in CI.</li>
+    <li><strong>Advertise markdown alternates via HTTP <code>Link</code> headers</strong> so agents bypass HTML scraping entirely.</li>
+  </ol>
+
+  <h2>4. The Steelmanned Counter-Thesis</h2>
+  <p>Hand-maintained <code>/llms.txt</code> files rot quickly and cause agents to execute stale examples, and protocol compliance alone cannot create demand if nobody is searching for your tool. Generate <code>/llms.txt</code> and <code>/openapi.json</code> directly from your source of truth in CI.</p>
+
+  <h2>5. The Takeaway</h2>
+  <p>In an agent-mediated software market, <strong>every kilobyte of unparsed HTML between your docs and a working API call is a tax on adoption</strong>.</p>
+</body>
+</html>
