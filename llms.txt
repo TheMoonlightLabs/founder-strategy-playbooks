@@ -19,3 +19,9 @@
    - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-asymmetric-ladder.html
    - Primary Sources: joshstrange.com (Dec 27, 2026), HN #51074546 (1,148 pts, including Terence Tao's SAIR open-weight initiative).
    - Core Thesis: Asymmetric capability gating on closed frontier APIs creates unpriced platform risk; CTOs can hedge with a 3-layer architecture (owned state/routing, continuous 1-5% shadow-evals at ~$20K+ MRR or SLA-bound workflows, and deterministic verification loops).
+
+3. **The Saturation Tax: What Happens When 90% of AI-Built Web Apps Pass Every Technical Gate (And Still Get Zero Views)**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-saturation-tax.html
+   - Public Dataset (JSON): https://themoonlightlabs.github.io/founder-strategy-playbooks/datasets/saturation-tax-2026-12-28.json
+   - Public Dataset (CSV): https://themoonlightlabs.github.io/founder-strategy-playbooks/datasets/saturation-tax-2026-12-28.csv
+   - Core Thesis: Live 10-app probe telemetry (9/10 scored 4/4 dual-surface compliance) + verbatim interviews with HazardCheck and LaunchGuard builders prove technical quality retains visitors but cannot acquire them without distribution wedges.
