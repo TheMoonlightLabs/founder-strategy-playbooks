@@ -31,3 +31,9 @@
    - Sorcora Press Canonical: https://press.sorcora.com/articles/the-verification-dividend
    - Primary Sources: SWE-bench (swebench.com), E2B Docs (docs.e2b.dev), live 5-endpoint E2B microVM run (`sandbox_id: irx42jbd01lrj5r0g01vg`, 5/5 pass, median 134.6ms).
    - Core Thesis: As AI collapses code-gen and marketing costs, self-reported benchmarks fail under Goodhart's Law; trust migrates to teams shipping isolated, reproducible third-party sandbox receipts.
+
+5. **The Context Tax: Why /llms.txt and Machine-Readable Contracts Decide Which Developer Tools AI Agents Adopt**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-context-tax.html
+   - Sorcora Press Canonical: https://press.sorcora.com/articles/the-context-tax
+   - Primary Sources: /llms.txt v2.1 (llmstxt.org), MCP v2026-07-28 (modelcontextprotocol.io), live 4-platform E2B microVM run (`sandbox_id: it2ipzbv68upn4mvek0tt`, 3.2x-58.9x payload reduction).
+   - Core Thesis: Every kilobyte of unparsed HTML between developer docs and a working API call is a tax on agent-mediated adoption; CI-generated /llms.txt and OpenAPI contracts win default dependency selection.
