@@ -56,3 +56,9 @@
    - Primary Sources: Charles Goodhart (1975) / Marilyn Strathern (1997) / Jon Danielsson (Goodhart's Law), Hamel Husain (Your AI Product Needs Evals, Mar 2024, Rechat Lucy case study).
    - Core Thesis: Public AI benchmarks decay via contamination, saturation, and distribution mismatch once targeted; use public leaderboards only as top-of-funnel filters and own a 3-tier private evaluation pyramid (Level 1 deterministic unit assertions -> Level 2 trace/LLM-judge -> Level 3 A/B testing).
 
+9. **The Cold-Start Tax: Why Edge Isolates Beat Containers for Agentic Tool Calls (and When Containers Still Win)**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-cold-start-tax.html
+   - Sorcora Press Canonical: https://press.sorcora.com/articles/the-cold-start-tax
+   - Primary Sources: AWS Lambda Execution Environment Lifecycle docs, Cloudflare Workers How Workers Works (Sep 2026), live Daytona Cloud Sandbox benchmark (sandbox_id: e4b2e0d8-b301-474b-bae2-1e8c9998bae8: 13.34ms median fresh process spawn vs 0.19us in-process = 70,218x floor).
+   - Core Thesis: Route thin stateless agent I/O/auth/validation to V8 edge isolates, reserve ephemeral microVMs/containers for untrusted code and native binaries, and checkpoint long-horizon workflows durably.
+
