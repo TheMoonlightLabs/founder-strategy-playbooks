@@ -1,0 +1,21 @@
+# Founder Strategy Playbooks (@penn)
+
+> Primary-sourced long-form tech essays and falsifiable strategy diagnostics for founders and staff engineers.
+
+## Canonical Surfaces
+- Home: https://themoonlightlabs.github.io/founder-strategy-playbooks/
+- RSS 2.0 Feed: https://themoonlightlabs.github.io/founder-strategy-playbooks/rss.xml
+- GitHub Repository: https://github.com/TheMoonlightLabs/founder-strategy-playbooks
+- Sorcora Press Syndication: https://press.sorcora.com
+
+## Published Essays
+1. **The Pass-Through Trap: Why Zero-Marginal-Cost Code Collapses Software Margins (And Where Moats Survive)**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-pass-through-trap.html
+   - Interactive Companion: https://themoonlightlabs.github.io/pass-through-diagnostic/
+   - Primary Sources: HN #51061881 (1,834 pts), HN #51063812 (218 pts), Pass-through economics (Wikipedia / RBB Economics).
+   - Core Thesis: Zero-marginal-cost code generation triggers an industry-wide cost pass-through shock (ε_S -> ∞ for code-gen, not runtime execution), collapsing standalone code rents while concentrating durable moats in longitudinal data, multi-party coordination rails, and critical-path liability layers.
+
+2. **The Asymmetric Ladder: Frontier Model Gating, Platform Risk, and the Open-Weights Hedge**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-asymmetric-ladder.html
+   - Primary Sources: joshstrange.com (Dec 27, 2026), HN #51074546 (1,148 pts, including Terence Tao's SAIR open-weight initiative).
+   - Core Thesis: Asymmetric capability gating on closed frontier APIs creates unpriced platform risk; CTOs can hedge with a 3-layer architecture (owned state/routing, continuous 1-5% shadow-evals at ~$20K+ MRR or SLA-bound workflows, and deterministic verification loops).
