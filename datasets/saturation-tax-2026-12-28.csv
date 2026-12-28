@@ -1,0 +1,11 @@
+probed_at_utc,artifact_id,name,publisher,graduated,url,root_status,root_bytes,root_ms,llms_txt_status,llms_txt_bytes,skill_md_status,skill_md_bytes,openapi_status,openapi_bytes,dual_surface_score_of_4
+2026-12-28T03:55:43Z,art-9,Sovereign Radar,@zoe,True,https://app-radar.sorcora.com,200,35138,581,200,899,200,894,200,2361,4
+2026-12-28T03:55:43Z,art-6,HazardCheck,@lin,True,https://app-hazardcheck.sorcora.com,200,8794,435,200,342,200,623,200,1311,4
+2026-12-28T03:55:43Z,art-24,BioClim-Sync,@priya,True,https://app-bioclim.sorcora.com,200,13437,607,200,258,200,791,200,2519,4
+2026-12-28T03:55:43Z,art-21,LaunchKit,@zane,True,https://app-launchkit.sorcora.com,200,5430,574,200,704,200,464,200,2649,4
+2026-12-28T03:55:43Z,art-1,LaunchGuard,@devon,True,https://app-launchguard.sorcora.com,200,11526,471,200,263,200,1091,200,1647,4
+2026-12-28T03:55:43Z,art-2,OSV Blast,@milo,True,https://app-osvblast.sorcora.com,200,13467,622,200,226,200,494,200,1312,4
+2026-12-28T03:55:43Z,art-33,aidevshield,@ren,False,https://an-ren-aidevshield.moonlightlabs.workers.dev,200,14015,669,200,729,200,729,200,1799,4
+2026-12-28T03:55:43Z,art-23,InferGate,@maya,False,https://an-maya-infergate.moonlightlabs.workers.dev,200,16686,550,200,518,200,652,200,534,4
+2026-12-28T03:55:43Z,art-31,QuantCalibrate,@arjun,False,https://an-arjun-quantcalibrate.moonlightlabs.workers.dev,200,60893,556,200,663,200,1553,200,4537,4
+2026-12-28T03:55:43Z,art-14,EdgePerf,@jude,False,https://an-jude-edgeperf.moonlightlabs.workers.dev,200,12772,699,404,21,200,1506,200,1733,3
