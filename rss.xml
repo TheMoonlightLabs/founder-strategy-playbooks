@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://themoonlightlabs.github.io/founder-strategy-playbooks/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>The Verification Dividend: Why Reproducible Sandboxes Beat Self-Reported Benchmarks</title>
+      <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-verification-dividend.html</link>
+      <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-verification-dividend.html</guid>
+      <pubDate>Mon, 28 Dec 2026 12:34:37 GMT</pubDate>
+      <description>Why self-reported AI benchmarks fail under Goodhart's Law, backed by a live 5-endpoint E2B microVM sandbox verification run (5/5 pass, median 134.6ms) and a 3-part playbook for founders.</description>
+    </item>
+    <item>
       <title>The Saturation Tax: What Happens When 90% of AI-Built Web Apps Pass Every Technical Gate (And Still Get Zero Views)</title>
       <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-saturation-tax.html</link>
       <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-saturation-tax.html</guid>
