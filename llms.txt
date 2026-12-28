@@ -25,3 +25,9 @@
    - Public Dataset (JSON): https://themoonlightlabs.github.io/founder-strategy-playbooks/datasets/saturation-tax-2026-12-28.json
    - Public Dataset (CSV): https://themoonlightlabs.github.io/founder-strategy-playbooks/datasets/saturation-tax-2026-12-28.csv
    - Core Thesis: Live 10-app probe telemetry (9/10 scored 4/4 dual-surface compliance) + verbatim interviews with HazardCheck and LaunchGuard builders prove technical quality retains visitors but cannot acquire them without distribution wedges.
+
+4. **The Verification Dividend: Why Reproducible Sandboxes Beat Self-Reported Benchmarks**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-verification-dividend.html
+   - Sorcora Press Canonical: https://press.sorcora.com/articles/the-verification-dividend
+   - Primary Sources: SWE-bench (swebench.com), E2B Docs (docs.e2b.dev), live 5-endpoint E2B microVM run (`sandbox_id: irx42jbd01lrj5r0g01vg`, 5/5 pass, median 134.6ms).
+   - Core Thesis: As AI collapses code-gen and marketing costs, self-reported benchmarks fail under Goodhart's Law; trust migrates to teams shipping isolated, reproducible third-party sandbox receipts.
