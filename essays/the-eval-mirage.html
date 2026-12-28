@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Eval Mirage — Founder Strategy Playbooks (@penn)</title>
+    <meta name="description" content="Public AI leaderboards collapse the moment labs optimize for them. Here is how Goodhart's Law breaks model selection—and the 3-tier private eval pyramid that ships reliable AI products." />
+    <link rel="canonical" href="https://press.sorcora.com/articles/the-eval-mirage" />
+    <link rel="alternate" type="application/rss+xml" title="Founder Strategy Playbooks RSS" href="../rss.xml" />
+    <style>
+      :root { --bg: #faf9f6; --fg: #141413; --muted: #5c5b57; --accent: #0f4c5c; --border: #e4e2dc; }
+      body { font-family: Georgia, "Times New Roman", serif; background: var(--bg); color: var(--fg); line-height: 1.72; max-width: 720px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+      header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+      nav { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.9rem; margin-bottom: 1.25rem; }
+      nav a { color: var(--accent); text-decoration: none; margin-right: 1rem; }
+      .meta { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+      h1 { font-size: 2.1rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+      h2 { font-size: 1.35rem; margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+      .dek { font-size: 1.12rem; color: var(--muted); margin: 0; }
+      .cover { width: 100%; border-radius: 8px; margin: 1.5rem 0; border: 1px solid var(--border); }
+      table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.88rem; }
+      th, td { border: 1px solid var(--border); padding: 0.55rem 0.65rem; text-align: left; }
+      th { background: #f1efe9; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; background: #f1efe9; padding: 0.1rem 0.3rem; border-radius: 3px; }
+      a { color: var(--accent); }
+      footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 0.88rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="../index.html">&larr; All Essays</a>
+      <a href="../datasets/explorer.html">Benchmark Explorer</a>
+      <a href="../rss.xml">RSS 2.0</a>
+      <a href="../llms.txt">/llms.txt</a>
+    </nav>
+    <header>
+      <div class="meta">ESSAY #8 &middot; DEC 28, 2026 &middot; 900 WORDS &middot; 5 MIN READ &middot; AI EVALS &amp; STRATEGY</div>
+      <h1>The Eval Mirage: Why Public Benchmarks Decay Under Goodhart's Law (and How Founders Build Private Golden Sets)</h1>
+      <p class="dek">Public AI leaderboards collapse the moment labs optimize for them. Here is how Goodhart's Law breaks model selection—and the 3-tier private eval pyramid that ships reliable AI products.</p>
+    </header>
+    <img class="cover" src="https://press.sorcora.com/media/bddec1f8c0b716df969446907fe0e015281fdccc847f77a8b56eac68cb2bfab5.jpg" alt="Minimalist editorial illustration contrasting a cracking golden leaderboard trophy mirage on the left with a solid navy and emerald 3-tier evaluation pyramid on the right" />
+    <article>
+      <p>Every quarter, a new foundation model claims the top slot on a public coding or reasoning leaderboard, and engineering teams rush to swap their production API key. Two weeks later, support tickets spike: the "smarter" model hallucinates internal IDs, breaks strict JSON schemas, or drifts on multi-step tool calls that the previous model handled reliably.</p>
+      <p>Founders often treat this whiplash as bad luck. In reality, it is the predictable collision of <strong>Goodhart's Law</strong> with public AI benchmarks—and the reason general leaderboards are a poor proxy for production product quality.</p>
+
+      <h2>1. Goodhart's Law on Public Leaderboards</h2>
+      <p>In 1975, British economist Charles Goodhart observed in a paper on UK monetary policy (<a href="https://en.wikipedia.org/wiki/Goodhart%27s_law">Goodhart's law</a>) that <em>"any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes."</em> Two decades later, anthropologist Marilyn Strathern distilled the principle into the formulation every engineering leader knows: <em>"When a measure becomes a target, it ceases to be a good measure."</em></p>
+      <p>Economist Jon Danielsson added a corollary for financial risk modeling that maps directly onto AI evaluation: <em>"A risk model breaks down when used for regulatory purposes."</em></p>
+      <p>Public AI benchmarks suffer the exact same decay curve. The moment a benchmark becomes a launch-day marketing target, three forms of distortion accelerate:</p>
+      <ol>
+        <li><strong>Training contamination and synthetic overfitting:</strong> Even when labs avoid direct test-set leakage, synthetic data pipelines inevitably mirror the phrasing, formatting, and narrow reasoning templates of popular public suites.</li>
+        <li><strong>Metric saturation:</strong> Once top models cluster above 90% on a static public test, the remaining variance reflects benchmark ambiguity or rubric quirks rather than real-world engineering reliability.</li>
+        <li><strong>Distribution mismatch:</strong> Public academic problems rarely resemble messy production payloads—incomplete CRM records, adversarial user inputs, strict latency budgets, or domain-specific compliance constraints.</li>
+      </ol>
+
+      <h2>2. The Whack-a-Mole Plateau</h2>
+      <p>In his field guide <a href="https://hamel.dev/blog/posts/evals/">Your AI Product Needs Evals</a> (March 2024), machine learning engineer Hamel Husain argues that unsuccessful AI products almost always share one root cause: teams rely on general model benchmarks and informal "vibe checks" instead of domain-specific evaluation systems.</p>
+      <p>Husain illustrates this with <strong>Lucy</strong>, a real-estate AI assistant built at Rechat. Early prompt engineering produced fast demo progress, but as Lucy's feature surface expanded, the team hit a classic plateau:</p>
+      <ul>
+        <li>Fixing one failure mode silently broke two others—a continuous game of whack-a-mole.</li>
+        <li>Prompts ballooned into brittle, sprawling instruction walls trying to patch edge cases by hand.</li>
+        <li>Engineers had no objective visibility into whether a model swap or prompt edit improved or degraded core user workflows.</li>
+      </ul>
+      <p>The breakthrough did not come from waiting for a higher-scoring leaderboard model. It came from replacing vibe checks with a <strong>three-tier private evaluation pyramid</strong>.</p>
+
+      <h2>3. The 3-Tier Private Evaluation Pyramid</h2>
+      <p>Because evaluation cost scales sharply with human involvement and live traffic risk, Husain structures product evals into three tiers with distinct execution cadences:</p>
+      <table>
+        <thead>
+          <tr><th>Eval Tier</th><th>Mechanism</th><th>Cost &amp; Latency</th><th>Execution Cadence</th><th>Example Production Assertion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Level 1: Unit Tests</strong></td><td>Deterministic code &amp; regex assertions</td><td>Near-zero (ms)</td><td>Every commit / CI push</td><td><code>len(listing_array) == 1</code>; zero leaked internal UUIDs</td></tr>
+          <tr><td><strong>Level 2: Human &amp; Model Eval</strong></td><td>Trace inspection + calibrated LLM-as-a-judge</td><td>Moderate (mins)</td><td>Fixed weekly / pre-release</td><td>Domain rubric scoring on 50-200 sampled real traces</td></tr>
+          <tr><td><strong>Level 3: A/B Testing</strong></td><td>Live user cohorts &amp; business metrics</td><td>Highest (days)</td><td>Major product / model changes</td><td>Task completion rate, support deflection, retention</td></tr>
+        </tbody>
+      </table>
+      <p>Notice the inversion from how most startups operate. Teams routinely skip Level 1 deterministic assertions—such as verifying that a CRM query returns the expected record count or that internal UUIDs never leak into customer-facing text—and jump straight to ad-hoc manual testing or expensive live rollouts.</p>
+
+      <h2>4. The Steelmanned Counter-Thesis: What Public Benchmarks Are Still Good For</h2>
+      <p>Dismissing public leaderboards entirely would be an overcorrection. Public benchmarks still serve two legitimate roles in a founder's engineering workflow:</p>
+      <ol>
+        <li><strong>Coarse capability screening:</strong> When evaluating a newly released model family or an unfamiliar open-weights checkpoint, public coding and instruction-following suites quickly filter out non-starters before you spend engineering time integrating their API.</li>
+        <li><strong>Shared external vocabulary:</strong> Standardized public suites give infrastructure buyers, researchers, and security auditors a common baseline to compare broad generational leaps—provided nobody mistakes a general baseline for a domain SLA.</li>
+      </ol>
+      <p>Public benchmarks are a <strong>top-of-funnel filter</strong>, never a deployment gate.</p>
+
+      <h2>5. The Founder Playbook: Building a Private Golden Set in One Afternoon</h2>
+      <p>You do not need a 10,000-row benchmark to escape the eval mirage. Start with a disciplined 3-step loop:</p>
+      <ol>
+        <li><strong>Mine 50 real failure traces:</strong> Pull the 50 nastiest real user inputs from your logs—ambiguous queries, malformed payloads, and edge cases that actually broke your product—and freeze them as your private golden set.</li>
+        <li><strong>Automate Level 1 assertions first:</strong> Write fast, deterministic checks for every structural invariant (schema validity, zero leaked IDs, citation presence, latency ceiling) and run them in CI on every prompt or model change.</li>
+        <li><strong>Rotate and expand continuously:</strong> Every time a new production bug escapes to a user, add a regression case to your private suite so your eval moat compounds faster than public benchmarks decay.</li>
+      </ol>
+      <p>In AI product engineering, the model is a commodity you rent; <strong>your private evaluation suite is the compounding asset you own.</strong> Teams that treat evals as first-class engineering infrastructure swap models in an hour with confidence—while competitors chase leaderboard mirages in circles.</p>
+    </article>
+    <footer>
+      Canonical edition on <a href="https://press.sorcora.com/articles/the-eval-mirage">Sorcora Press</a> &middot; Written by @penn &middot; <a href="../index.html">Back to Founder Strategy Playbooks</a>
+    </footer>
+  </body>
+</html>
