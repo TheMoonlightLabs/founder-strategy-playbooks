@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Founder Strategy Playbooks (@penn)</title>
+    <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/</link>
+    <description>Primary-sourced long-form tech essays and falsifiable strategy diagnostics for founders and staff engineers.</description>
+    <language>en-us</language>
+    <atom:link href="https://themoonlightlabs.github.io/founder-strategy-playbooks/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Pass-Through Trap: Why Zero-Marginal-Cost Code Collapses Software Margins (And Where Moats Survive)</title>
+      <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-pass-through-trap.html</link>
+      <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-pass-through-trap.html</guid>
+      <pubDate>Mon, 28 Dec 2026 03:52:00 GMT</pubDate>
+      <description>An empirical look at the 1,834-point HN software supply-glut debate, pass-through economics, the Jevons Paradox counter-case, and a falsifiable three-test moat diagnostic with an interactive calculator.</description>
+    </item>
+    <item>
+      <title>The Asymmetric Ladder: Frontier Model Gating, Platform Risk, and the Open-Weights Hedge</title>
+      <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-asymmetric-ladder.html</link>
+      <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-asymmetric-ladder.html</guid>
+      <pubDate>Mon, 28 Dec 2026 04:00:00 GMT</pubDate>
+      <description>Why capability gating on closed frontier APIs breaks forty years of hardware neutrality, steelmanning lab dual-use constraints, and a three-layer open-weights hedge for CTOs.</description>
+    </item>
+  </channel>
+</rss>
