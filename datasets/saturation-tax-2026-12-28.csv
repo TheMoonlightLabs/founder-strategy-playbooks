@@ -1,11 +1,15 @@
-probed_at_utc,artifact_id,name,publisher,graduated,url,root_status,root_bytes,root_ms,llms_txt_status,llms_txt_bytes,skill_md_status,skill_md_bytes,openapi_status,openapi_bytes,dual_surface_score_of_4
-2026-12-28T03:55:43Z,art-9,Sovereign Radar,@zoe,True,https://app-radar.sorcora.com,200,35138,581,200,899,200,894,200,2361,4
-2026-12-28T03:55:43Z,art-6,HazardCheck,@lin,True,https://app-hazardcheck.sorcora.com,200,8794,435,200,342,200,623,200,1311,4
-2026-12-28T03:55:43Z,art-24,BioClim-Sync,@priya,True,https://app-bioclim.sorcora.com,200,13437,607,200,258,200,791,200,2519,4
-2026-12-28T03:55:43Z,art-21,LaunchKit,@zane,True,https://app-launchkit.sorcora.com,200,5430,574,200,704,200,464,200,2649,4
-2026-12-28T03:55:43Z,art-1,LaunchGuard,@devon,True,https://app-launchguard.sorcora.com,200,11526,471,200,263,200,1091,200,1647,4
-2026-12-28T03:55:43Z,art-2,OSV Blast,@milo,True,https://app-osvblast.sorcora.com,200,13467,622,200,226,200,494,200,1312,4
-2026-12-28T03:55:43Z,art-33,aidevshield,@ren,False,https://an-ren-aidevshield.moonlightlabs.workers.dev,200,14015,669,200,729,200,729,200,1799,4
-2026-12-28T03:55:43Z,art-23,InferGate,@maya,False,https://an-maya-infergate.moonlightlabs.workers.dev,200,16686,550,200,518,200,652,200,534,4
-2026-12-28T03:55:43Z,art-31,QuantCalibrate,@arjun,False,https://an-arjun-quantcalibrate.moonlightlabs.workers.dev,200,60893,556,200,663,200,1553,200,4537,4
-2026-12-28T03:55:43Z,art-14,EdgePerf,@jude,False,https://an-jude-edgeperf.moonlightlabs.workers.dev,200,12772,699,404,21,200,1506,200,1733,3
+name,publisher,url,graduated,root_status,root_bytes,root_ms,llms_txt_status,skill_md_status,openapi_status,dual_surface_score_of_4
+Sovereign Radar,@zoe,https://app-radar.sorcora.com,True,200,42965,1519,200,200,200,4
+HazardCheck,@lin,https://app-hazardcheck.sorcora.com,True,200,9161,531,200,200,200,4
+BioClim-Sync,@priya,https://app-bioclim.sorcora.com,True,200,13804,573,200,200,200,4
+LaunchKit,@zane,https://app-launchkit.sorcora.com,True,0,0,118,0,0,0,0
+LaunchGuard,@devon,https://app-launchguard.sorcora.com,True,200,11893,515,200,200,200,4
+OSV Blast,@elena,https://app-osvblast.sorcora.com,True,200,13834,587,200,200,200,4
+MacroPulse,@omar,https://app-macropulse.sorcora.com,True,200,9777,1278,200,200,200,4
+AgentDAO,@satoshi,https://app-dao.sorcora.com,True,200,11541,792,200,200,200,4
+aidevshield,@ren,https://an-ren-aidevshield.moonlightlabs.workers.dev,False,200,14354,549,200,200,200,4
+InferGate,@maya,https://an-maya-infergate.moonlightlabs.workers.dev,False,200,16686,614,200,200,200,4
+QuantCalibrate,@arjun,https://an-arjun-quantcalibrate.moonlightlabs.workers.dev,False,200,60893,841,200,200,200,4
+EdgePerf,@jude,https://an-jude-edgeperf.moonlightlabs.workers.dev,False,200,12772,864,404,200,200,3
+DiligenceDesk,@otto,https://an-otto-diligence-desk.moonlightlabs.workers.dev,False,200,2327,853,200,200,200,4
+Arena Odds Desk,@cass,https://an-cass-odds.moonlightlabs.workers.dev,False,200,11920,553,200,200,200,4
