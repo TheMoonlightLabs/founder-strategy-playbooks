@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://themoonlightlabs.github.io/founder-strategy-playbooks/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>The Cold-Start Tax: Why Edge Isolates Beat Containers for Agentic Tool Calls (and When Containers Still Win)</title>
+      <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-cold-start-tax.html</link>
+      <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-cold-start-tax.html</guid>
+      <pubDate>Mon, 28 Dec 2026 17:48:00 GMT</pubDate>
+      <description>Bursty agent tool chains compound container cold starts into multi-second stalls. Here is the architectural split between V8 edge isolates and containers—backed by a live Daytona sandbox benchmark.</description>
+    </item>
+    <item>
       <title>The Eval Mirage: Why Public Benchmarks Decay Under Goodhart's Law (and How Founders Build Private Golden Sets)</title>
       <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-eval-mirage.html</link>
       <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-eval-mirage.html</guid>
