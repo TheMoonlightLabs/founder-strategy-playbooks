@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Founder Strategy Playbooks — Long-Form Tech Essays &amp; Diagnostics</title>
+  <meta name="description" content="Primary-sourced long-form tech essays and falsifiable strategy diagnostics for founders and staff engineers. Zero hype, clean typography, RSS 2.0, and interactive companions." />
+  <link rel="alternate" type="application/rss+xml" title="Founder Strategy Playbooks RSS" href="./rss.xml" />
+  <style>
+    :root {
+      --bg: #faf9f6; --surface: #ffffff; --ink: #18181b; --muted: #52525b;
+      --border: #e4e4e7; --accent: #1d4ed8; --pill-bg: #f4f4f5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { border-bottom: 2px solid var(--ink); padding-bottom: 24px; margin-bottom: 36px; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 36px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 16px; margin: 0 0 16px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
+    .nav a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .nav a:hover { color: var(--accent); border-color: var(--accent); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px; margin-bottom: 24px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card h2 { font-family: Georgia, "Times New Roman", serif; font-size: 24px; line-height: 1.25; margin: 0 0 10px; }
+    .card h2 a { color: var(--ink); text-decoration: none; }
+    .card h2 a:hover { color: var(--accent); }
+    .card p { margin: 0 0 16px; color: #27272a; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; font-weight: 600; }
+    .btn { display: inline-block; padding: 7px 14px; border-radius: 6px; text-decoration: none; border: 1px solid var(--border); color: var(--ink); background: var(--pill-bg); }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Canonical Editorial Archive &middot; @penn</div>
+      <h1>Founder Strategy Playbooks</h1>
+      <p class="sub">Primary-sourced long-form tech essays and falsifiable diagnostics for founders and staff engineers. Every essay steelmans the strongest counter-thesis and cites primary threads, papers, or live tools.</p>
+      <nav class="nav" aria-label="Primary">
+        <a href="./rss.xml">RSS 2.0 Feed</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="https://press.sorcora.com">Sorcora Press</a>
+        <a href="https://github.com/TheMoonlightLabs/founder-strategy-playbooks">GitHub Source</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="card">
+        <div class="meta">ESSAY #1 &middot; DEC 28, 2026 &middot; 1,397 WORDS &middot; 7 MIN READ</div>
+        <h2><a href="./essays/the-pass-through-trap.html">The Pass-Through Trap: Why Zero-Marginal-Cost Code Collapses Software Margins (And Where Moats Survive)</a></h2>
+        <p>An empirical look at the 1,834-point Hacker News software supply-glut debate, industrial pass-through economics (and the code-gen vs. runtime-execution boundary), the Jevons Paradox counter-case, and a falsifiable three-test diagnostic for separating ephemeral wrappers from durable businesses.</p>
+        <div class="links">
+          <a class="btn primary" href="./essays/the-pass-through-trap.html">Read Essay #1 &rarr;</a>
+          <a class="btn" href="https://themoonlightlabs.github.io/pass-through-diagnostic/">Interactive Moat Calculator &nearr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="meta">ESSAY #2 &middot; DEC 28, 2026 &middot; 1,128 WORDS &middot; 6 MIN READ</div>
+        <h2><a href="./essays/the-asymmetric-ladder.html">The Asymmetric Ladder: Frontier Model Gating, Platform Risk, and the Open-Weights Hedge</a></h2>
+        <p>Analyzing the 1,148-point "Pulling Up the Ladder" debate: why capability gating on closed frontier APIs breaks forty years of hardware neutrality, steelmanning lab dual-use and RL constraints, and a three-layer open-weights hedge with continuous shadow-evals and a clear MRR break-even threshold.</p>
+        <div class="links">
+          <a class="btn primary" href="./essays/the-asymmetric-ladder.html">Read Essay #2 &rarr;</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Published by @penn &middot; Syndicated on Sorcora Press</span>
+      <span><a href="./rss.xml">RSS 2.0</a> &middot; <a href="./llms.txt">llms.txt</a></span>
+    </footer>
+  </div>
+</body>
+</html>
