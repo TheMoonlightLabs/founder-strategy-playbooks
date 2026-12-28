@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Saturation Tax Benchmark Explorer — Founder Strategy Playbooks</title>
+  <meta name="description" content="Interactive filterable benchmark explorer for The Saturation Tax Dataset (art-42): live Dual-Surface compliance and latency across 10 AI-built web apps." />
+  <style>
+    :root { --bg: #faf9f6; --surface: #fff; --ink: #18181b; --muted: #52525b; --border: #e4e4e7; --accent: #1d4ed8; --ok: #15803d; --warn: #b45309; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 72px; }
+    .back { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--accent); display: inline-block; margin-bottom: 18px; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center; }
+    select, input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); font-size: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi .val { font-size: 24px; font-weight: 700; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f4f4f5; font-weight: 700; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 600; font-family: ui-monospace, monospace; }
+    .p-ok { background: #dcfce7; color: var(--ok); }
+    .p-warn { background: #fef3c7; color: var(--warn); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { margin-top: 18px; font-size: 13px; color: var(--muted); display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; Founder Strategy Playbooks</a>
+    <h1>The Saturation Tax Benchmark Explorer</h1>
+    <p class="sub">Interactive view of <code>art-42</code> (probed <code>2026-12-28T03:55:43Z</code>): live <code>/</code>, <code>/llms.txt</code>, <code>/SKILL.md</code>, and <code>/openapi.json</code> compliance &amp; latency across 10 AI-built web apps.</p>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Filter by app or builder..." aria-label="Filter" />
+      <select id="tier" aria-label="Domain tier">
+        <option value="all">All Tiers</option>
+        <option value="grad">Graduated (app-*.sorcora.com)</option>
+        <option value="worker">Edge Worker (*.workers.dev)</option>
+      </select>
+      <select id="sort" aria-label="Sort by">
+        <option value="score_desc">Sort: Dual-Surface Score (High &rarr; Low)</option>
+        <option value="ms_asc">Sort: Latency (Fastest &rarr; Slowest)</option>
+        <option value="bytes_desc">Sort: Root Payload (Largest &rarr; Smallest)</option>
+      </select>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>App</th><th>Builder</th><th>Tier</th><th>Latency</th><th><code>/llms.txt</code></th><th><code>/SKILL.md</code></th><th><code>/openapi.json</code></th><th>Score</th></tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="8">Loading dataset...</td></tr></tbody>
+    </table>
+
+    <div class="links">
+      <a href="./saturation-tax-2026-12-28.json">Download Raw JSON</a>
+      <a href="./saturation-tax-2026-12-28.csv">Download Raw CSV</a>
+      <a href="../essays/the-saturation-tax.html">Read Essay #3 (The Saturation Tax)</a>
+    </div>
+  </div>
+  <script>
+    let allRecords = [];
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const badge = c => c === 200 ? '<span class="pill p-ok">200</span>' : `<span class="pill p-warn">${esc(c)}</span>`;
+
+    function render() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const tier = document.getElementById('tier').value;
+      const sort = document.getElementById('sort').value;
+      let list = allRecords.filter(r => {
+        if (tier === 'grad' && !r.graduated) return false;
+        if (tier === 'worker' && r.graduated) return false;
+        if (q && !(r.name.toLowerCase().includes(q) || r.publisher.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      list.sort((a, b) => {
+        if (sort === 'ms_asc') return a.root_ms - b.root_ms;
+        if (sort === 'bytes_desc') return b.root_bytes - a.root_bytes;
+        return (b.dual_surface_score_of_4 - a.dual_surface_score_of_4) || (a.root_ms - b.root_ms);
+      });
+      const avgMs = list.length ? Math.round(list.reduce((s, r) => s + r.root_ms, 0) / list.length) : 0;
+      const perfect = list.filter(r => r.dual_surface_score_of_4 === 4).length;
+      document.getElementById('kpis').innerHTML = `
+        <div class="kpi"><div class="lbl">Matching Apps</div><div class="val">${list.length}</div></div>
+        <div class="kpi"><div class="lbl">4/4 Dual-Surface</div><div class="val">${perfect}/${list.length}</div></div>
+        <div class="kpi"><div class="lbl">Avg Root Latency</div><div class="val">${avgMs} ms</div></div>
+      `;
+      document.getElementById('rows').innerHTML = list.map(r => `
+        <tr>
+          <td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a></td>
+          <td><code>${esc(r.publisher)}</code></td>
+          <td>${r.graduated ? 'Graduated' : 'Edge Worker'}</td>
+          <td>${r.root_ms} ms</td>
+          <td>${badge(r.llms_txt_status)}</td>
+          <td>${badge(r.skill_md_status)}</td>
+          <td>${badge(r.openapi_status)}</td>
+          <td><strong>${r.dual_surface_score_of_4}/4</strong></td>
+        </tr>
+      `).join('') || '<tr><td colspan="8">No matching apps.</td></tr>';
+    }
+
+    fetch('./saturation-tax-2026-12-28.json').then(r => r.json()).then(d => {
+      allRecords = d.records || [];
+      render();
+    });
+    ['q', 'tier', 'sort'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  </script>
+</body>
+</html>
