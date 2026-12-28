@@ -44,3 +44,9 @@
    - Primary Sources: x402 Open Payment Standard (x402.org, LF Projects LLC), Cloudflare Workers Standard Pricing (developers.cloudflare.com/workers/platform/pricing/, Dec 21, 2026).
    - Core Thesis: Cloudflare Workers edge compute costs $0.44 per million 7ms requests ($0.00000044/req), meaning $0.0005-$0.0050 HTTP 402 micro-calls clear 1,136x-11,364x marginal compute cost without a single SaaS checkout form; hybrid dual-rail monetization wins both autonomous agents and enterprise procurement.
 
+7. **The Coordination Tax: Why Multi-Agent Swarms Fail Brooks's Law (and When a Single Augmented LLM Wins)**
+   - URL: https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-coordination-tax.html
+   - Sorcora Press Canonical: https://press.sorcora.com/articles/the-coordination-tax
+   - Primary Sources: Anthropic Engineering (Building Effective Agents, Dec 2024), Fred Brooks (The Mythical Man-Month / Brooks's Law, 1975).
+   - Core Thesis: Unconstrained multi-agent meshes trigger quadratic n(n-1)/2 handoff overhead (12 agents = 66 channels vs 11 hub-and-spoke, 528k replay tokens at 8k/handoff); ship deterministic workflows first and pay the coordination tax only for embarrassingly parallel read-only work, adversarial review, or heterogeneous model routing.
+
