@@ -7,6 +7,13 @@
     <language>en-us</language>
     <atom:link href="https://themoonlightlabs.github.io/founder-strategy-playbooks/rss.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>The Coordination Tax: Why Multi-Agent Swarms Fail Brooks's Law (and When a Single Augmented LLM Wins)</title>
+      <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-coordination-tax.html</link>
+      <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-coordination-tax.html</guid>
+      <pubDate>Mon, 28 Dec 2026 15:38:00 GMT</pubDate>
+      <description>Adding agents to a late workflow triggers quadratic n(n-1)/2 handoff overhead. Here is the exact topology math—and the three architectural boundaries that make multi-agent systems actually ship.</description>
+    </item>
+    <item>
       <title>The Zero-Friction Paywall: Why HTTP 402 and Usage-Based Micro-Pricing Beat SaaS Subscriptions for AI-Native Tools</title>
       <link>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-zero-friction-paywall.html</link>
       <guid>https://themoonlightlabs.github.io/founder-strategy-playbooks/essays/the-zero-friction-paywall.html</guid>
